@@ -19,6 +19,7 @@ import {
   AmbientLight, BoxGeometry, Color, DirectionalLight, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Object3D, PerspectiveCamera,
   PlaneGeometry, Scene, WebGLRenderer,
 } from "three";
+import { lightRenderer } from "../wants3d";
 
 export type WallSpec = {
   /** Wall length and height in metres. */
@@ -88,8 +89,9 @@ export type Wall = {
 };
 
 export function createWall(host: HTMLElement): Wall {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const light = lightRenderer();
+  const renderer = new WebGLRenderer({ antialias: !(light && devicePixelRatio >= 2), alpha: true, powerPreference: "low-power" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, light ? 1.5 : 2));
   host.appendChild(renderer.domElement);
   Object.assign(renderer.domElement.style, { position: "absolute", inset: "0", width: "100%", height: "100%" });
 

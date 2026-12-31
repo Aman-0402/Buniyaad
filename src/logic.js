@@ -34,6 +34,21 @@ export function indiaNow(date = new Date()) {
   return { day: DAYS.indexOf(parts.weekday), time: `${parts.hour}:${parts.minute}` };
 }
 
+/** Whether the shop is open at `{ day, time }` (see indiaNow), and when it opens next, in words. */
+export function openStatus(hours, { day, time }, lang = "en") {
+  const L = loc(lang);
+  const today = hours[day] ?? [];
+  const current = today.find(([from, to]) => time >= from && time < to);
+  if (current) return { open: true, text: L.openUntil(time12(current[1])) };
+  const later = today.find(([from]) => time < from);
+  if (later) return { open: false, text: L.opensAt("", time12(later[0])) };
+  for (let i = 1; i <= 7; i++) {
+    const next = (day + i) % 7;
+    if (hours[next]?.length) return { open: false, text: L.opensAt(i === 1 ? L.tomorrow : L.days[next], time12(hours[next][0][0])) };
+  }
+  return { open: false, text: L.closed };
+}
+
 export const whatsappUrl = (phone, text) =>
   `https://wa.me/${phone ? `91${phone}` : ""}?text=${encodeURIComponent(text)}`;
 

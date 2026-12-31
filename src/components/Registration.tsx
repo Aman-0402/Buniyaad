@@ -30,11 +30,19 @@ export default function Registration() {
       <div className="wrap grid gap-x-16 gap-y-10 py-14 sm:py-20 lg:grid-cols-2">
         <div>
           <SectionHead id="reg-title" title="Registration and rates" text="These numbers are made up for this sample site. A real shop shows its own GST number and shop registration here, so a customer can check them." />
-          <dl data-reveal className="mt-8 border-b border-line">
-            {rows.map(([label, value, words]) => (
+          <dl data-reveal className="mt-8 grid gap-3">
+            {rows.filter(([, , words]) => !words).map(([label, value]) => (
+              <div key={label} className="rounded-xl border-2 border-ink bg-white p-4">
+                <dt className="text-sm font-bold text-muted">{t(label)}</dt>
+                <dd className="mt-0.5 text-2xl font-extrabold tracking-wide tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <dl className="mt-3 border-b border-line">
+            {rows.filter(([, , words]) => words).map(([label, value]) => (
               <div key={label} className="grid gap-x-6 border-t border-line py-3 sm:grid-cols-[minmax(0,15rem)_1fr]">
                 <dt className="font-bold">{t(label)}</dt>
-                <dd className="text-lg">{words ? t(value) : value}</dd>
+                <dd className="text-lg">{t(value)}</dd>
               </div>
             ))}
             <div className="grid gap-x-6 border-t border-line py-3 sm:grid-cols-[minmax(0,15rem)_1fr]">

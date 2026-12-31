@@ -16,7 +16,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { groupHours, indiaDate, indiaNow, shopVCard, startDate, time12, whatsappUrl } from "../src/logic.js";
+import { groupHours, indiaDate, indiaNow, openStatus, shopVCard, startDate, time12, whatsappUrl } from "../src/logic.js";
 
 test("indiaNow converts from UTC", () => {
   // 2026-12-13 is a Sunday; 20:00 UTC is Monday 01:30 in India.
@@ -69,4 +69,15 @@ test("the shop's vCard has its name, phone and address, with commas escaped", ()
   assert.ok(card.includes("Kanpur Road\\, Lucknow"));
   assert.ok(card.endsWith("END:VCARD\r\n"));
   assert.ok(!shopVCard({ name: "X", phone: "", address: "Y" }).includes("TEL"));
+});
+
+test("openStatus says open until closing time, then when the shop opens next, in both languages", () => {
+  const hours = { 0: [["08:00", "13:00"]], 1: [["08:00", "19:00"]], 2: [["08:00", "19:00"]] };
+  assert.equal(openStatus(hours, { day: 1, time: "10:00" }).text, "Open now, until 7:00 pm");
+  assert.equal(openStatus(hours, { day: 1, time: "06:30" }).text, "Closed now, opens 8:00 am");
+  assert.equal(openStatus(hours, { day: 1, time: "20:00" }).text, "Closed now, opens tomorrow 8:00 am");
+  assert.equal(openStatus(hours, { day: 2, time: "20:00" }).text, "Closed now, opens Sunday 8:00 am");
+  assert.equal(openStatus(hours, { day: 1, time: "10:00" }, "hi").text, "अभी खुला है, 7:00 pm तक");
+  assert.equal(openStatus(hours, { day: 1, time: "20:00" }, "hi").text, "अभी बंद है, कल 8:00 am पर खुलेगा");
+  assert.equal(openStatus({}, { day: 1, time: "10:00" }).text, "Closed");
 });

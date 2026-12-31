@@ -449,4 +449,7 @@ export const HI = {
   "CPVC pipe, 3/4 in, 3 m": "सीपीवीसी पाइप, 3/4 इंच, 3 मी",
   "Ball valve, 3/4 in": "बॉल वाल्व, 3/4 इंच",
   "Within {km} km of the shop, Monday to Saturday. Sample charges for ten km are below, and your list picks the truck for you.": "दुकान से {km} किमी के भीतर, सोमवार से शनिवार। 10 किमी के नमूने के भाड़े नीचे हैं, और आपकी सूची के हिसाब से गाड़ी अपने आप चुनी जाती है।",
+  "Directions": "रास्ता",
+  "Close menu": "मेनू बंद करें",
+  "Registered shop": "पंजीकृत दुकान",
 };

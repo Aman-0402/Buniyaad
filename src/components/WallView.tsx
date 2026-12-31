@@ -18,7 +18,7 @@ import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { FOOT, JOINT } from "../calc.js";
 import { t } from "../i18n";
-import { wants3D } from "../wants3d";
+import { lite3D, wants3D } from "../wants3d";
 import { useReduced } from "./useReduced";
 import type { WallSpec } from "../three/wall";
 
@@ -78,7 +78,7 @@ function Elevation({ wall, unit }: { wall: WallShape; unit: "ft" | "m" }) {
 /** A wall to look at: flat and to scale for everyone, and in 3D, laid course by course, on a screen that can draw it. */
 export default function WallView({ wall, unit }: { wall: WallShape; unit: "ft" | "m" }) {
   const reduced = useReduced();
-  const [view, setView] = useState<"flat" | "3d">(() => (wants3D() ? "3d" : "flat"));
+  const [view, setView] = useState<"flat" | "3d">(() => (wants3D() || lite3D() ? "3d" : "flat"));
   const [laid, setLaid] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [shown, setShown] = useState<{ total: number; shown: number } | null>(null);
@@ -115,7 +115,7 @@ export default function WallView({ wall, unit }: { wall: WallShape; unit: "ft" |
         <div className="rounded-[10px] border border-line bg-white p-3"><Elevation wall={wall} unit={unit} /></div>
       ) : (
         <>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] border border-line bg-white">
+          <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10] rounded-[10px] border border-line bg-white">
             <Suspense fallback={<p className="absolute inset-0 grid place-items-center text-muted">{t("Loading the 3D view")}</p>}>
               <Wall3D spec={spec} laid={laid} label={label} onBuilt={setShown} />
             </Suspense>

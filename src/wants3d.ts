@@ -32,3 +32,12 @@ export function can3D() {
 
 /** True on wide screens with a mouse, where 3D starts by itself. */
 export const wants3D = () => matchMedia("(pointer: fine)").matches && innerWidth >= 900 && can3D();
+
+/** True on a phone or tablet that can draw 3D: the wall opens in 3D with a lighter renderer. Not with reduced motion or Data Saver. */
+export const lite3D = () =>
+  !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+  !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData &&
+  can3D();
+
+/** A phone or tablet: a lighter renderer (pixel ratio 1.5, no antialias at 2x). */
+export const lightRenderer = () => innerWidth < 900 || matchMedia("(pointer: coarse)").matches;

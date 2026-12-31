@@ -102,10 +102,10 @@ export default function Home() {
       </section>
 
       <section className="wrap pt-14 pb-6 sm:pt-20">
-        <div data-reveal className="grid justify-items-start gap-4 rounded-[10px] bg-ink p-8 text-white sm:p-14">
+        <div data-reveal className="relative grid justify-items-start gap-4 rounded-[10px] bg-ink p-8 text-white sm:p-14">
           <h2 className="display max-w-[20ch] text-4xl sm:text-5xl">{t("Ready with your list?")}</h2>
           <p className="max-w-[46ch] text-xl text-white/85">{t("Add the items, pick delivery or pickup, and send one message. The shop replies with the final rate and the day.")}</p>
-          <a className="btn btn-light btn-lg" href={ORDER}>{t("Make my list")}</a>
+          <a className="btn btn-light btn-lg stretch" href={ORDER}>{t("Make my list")}</a>
         </div>
       </section>
     </>
