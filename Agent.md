@@ -33,6 +33,7 @@ Buniyaad is a frontend-only sample website for building material and hardware sh
 - This repository is public: no customer data, no lead data, no secrets. The order form only opens WhatsApp.
 - The calculator is an estimate to plan a purchase. It must keep saying that an engineer's drawing decides the exact quantities, and must round up so a purchase is never short.
 - Respect `prefers-reduced-motion`. No sideways scroll from 320px to 2560px.
+- The footer ends with the domain line: "On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours." (same meaning as `DOMAIN_NOTE` in the freelancer repo's `src/content/packages.ts`; owner's words, 2026-12-31). Keep it in the footer of every page and in any new demo built from this one. The Hindi is in `src/hi.js`; a test fails if it is missing.
 
 ## New shop checklist
 
